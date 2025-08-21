@@ -1,0 +1,21 @@
+local menu = script.Parent
+local frame = menu:WaitForChild("Frame")
+local helpFrame = menu:WaitForChild("HelpFrame")
+
+frame.StartButton.MouseButton1Click:Connect(function()
+    frame.Visible = false -- Hide menu
+end)
+
+frame.HelpButton.MouseButton1Click:Connect(function()
+    helpFrame.Visible = true
+    frame.Visible = false
+end)
+
+helpFrame.BackButton.MouseButton1Click:Connect(function()
+    helpFrame.Visible = false
+    frame.Visible = true
+end)
+
+frame.ExitButton.MouseButton1Click:Connect(function()
+    game:Shutdown() -- ⚠️ Use only for testing; not recommended in live games
+end)
